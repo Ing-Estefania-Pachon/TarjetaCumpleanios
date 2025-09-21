@@ -1,0 +1,586 @@
+:root {
+  --bg-1: #07101a;
+  --bg-2: #0f2030;
+  --primary: #ff1c1c;
+  /* rojo pokébola */
+  --white: #ffffff;
+  --black: #000000;
+  --accent: #ffd400;
+  /* amarillo neón para borde */
+  --muted: #bfc7d9;
+}
+
+/* Reset y layout */
+* {
+  box-sizing: border-box
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Fondo sutil y dots creados por JS */
+.page-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.02) 0, transparent 8%),
+    radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.02) 0, transparent 6%),
+    radial-gradient(circle at 40% 70%, rgba(255, 255, 255, 0.02) 0, transparent 7%),
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.015), transparent 60%);
+  pointer-events: none;
+}
+
+/* Contenedor central */
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+/* HERO */
+.hero {
+  min-height: 72vh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+}
+
+.headline {
+  font-size: clamp(32px, 5vw, 56px);
+  margin: 0;
+  color: var(--accent);
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, .7),
+    0 0 14px rgba(255, 212, 70, 0.18),
+    0 0 28px rgba(255, 212, 70, 0.12);
+  font-weight: 800;
+  letter-spacing: .6px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin: 0;
+  font-weight: 600
+}
+
+.hint {
+  color: var(--muted);
+  margin-top: 8px
+}
+
+/* ========== Pokébola (mejorada) ========= */
+.pokeball {
+  --size: 220px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, .6),
+    inset 0 -18px 40px rgba(0, 0, 0, 0.06);
+  transition: transform .12s ease;
+  transform-origin: center;
+  background: linear-gradient(180deg, var(--primary) 50%, var(--white) 50%);
+  border: 6px solid rgba(0, 0, 0, 0.7);
+  overflow: visible;
+}
+
+/* Banda negra (seam) */
+.pokeball::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 20px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #000, #111);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .6) inset;
+}
+
+/* Botón central realista (elemento interno) */
+.pokeball__button {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 30% 25%, #ffffff 0, #f4f4f4 30%, #ececec 60%, #dadada 100%);
+  border: 10px solid #111;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, .45),
+    0 -2px 12px rgba(255, 255, 255, 0.06) inset,
+    0 6px 8px rgba(0, 0, 0, 0.5) inset;
+  z-index: 3;
+}
+
+/* boton central anillo interior (usando pseudo del botón) */
+.pokeball__button::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, rgba(0, 0, 0, 0.08), transparent 45%);
+  border: 6px solid #fff;
+  box-shadow: 0 2px 6px rgba(255, 255, 255, 0.06) inset;
+}
+
+/* brillo sobre la pokeball (span interno) */
+.pokeball__gloss {
+  position: absolute;
+  width: 54%;
+  height: 40%;
+  left: 10%;
+  top: 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.06));
+  filter: blur(2px);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Hover */
+.pokeball:hover {
+  transform: translateY(-6px)
+}
+
+/* Lateral shake animation (click) */
+@keyframes pokeball-shake {
+  0% {
+    transform: rotate(0) translateX(0)
+  }
+
+  10% {
+    transform: rotate(-18deg) translateX(-6px)
+  }
+
+  25% {
+    transform: rotate(18deg) translateX(6px)
+  }
+
+  40% {
+    transform: rotate(-14deg) translateX(-4px)
+  }
+
+  55% {
+    transform: rotate(10deg) translateX(3px)
+  }
+
+  70% {
+    transform: rotate(-6deg) translateX(-2px)
+  }
+
+  85% {
+    transform: rotate(3deg) translateX(1px)
+  }
+
+  100% {
+    transform: rotate(0) translateX(0)
+  }
+}
+
+.pokeball.shake {
+  animation: pokeball-shake 520ms cubic-bezier(.2, .9, .2, 1) both;
+}
+
+/* Cuando se abre, reducir y dar un glow al botón central (cambio visual antes del modal) */
+.pokeball.open {
+  transform: scale(.86);
+}
+
+.pokeball.open .pokeball__button {
+  box-shadow:
+    0 0 28px rgba(255, 212, 70, 0.85),
+    inset 0 6px 0 rgba(255, 255, 255, .6);
+}
+
+/* ========== Invitación modal (más pequeña y centrada) ========== */
+.invite-modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .28s ease;
+  backdrop-filter: blur(6px);
+}
+
+.invite-modal.show {
+  opacity: 1;
+  pointer-events: auto;
+  padding: 12px;
+}
+
+/* tarjeta con borde amarillento/neón y tamaño reducido */
+.invite-card {
+  width: min(720px, 92vw);
+  background: linear-gradient(180deg, rgba(3, 9, 20, 0.98), rgba(5, 12, 28, 0.98));
+  border-radius: 16px;
+  border: 4px solid rgba(255, 212, 70, 0.06);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .7);
+  padding: 18px;
+  position: relative;
+  transform-origin: center;
+  outline: 4px solid transparent;
+  max-width: 90vw;   /* que nunca se salga de la pantalla */
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* efecto pop */
+.invite-modal.show .invite-card {
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, .75),
+    0 0 36px rgba(255, 212, 70, 0.12),
+    0 0 6px rgba(255, 212, 70, 0.04) inset;
+  border-color: var(--accent);
+  animation: popCard .36s cubic-bezier(.2, .9, .2, 1);
+}
+
+@keyframes popCard {
+  from {
+    transform: translateY(12px) scale(.98);
+    opacity: 0
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1
+  }
+}
+
+/* close button */
+.close-btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #ff5050;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 80, 80, .16);
+}
+
+/* Title */
+.invite-title {
+  text-align: center;
+  font-size: clamp(18px, 2.2vw, 22px);
+  margin: 6px 0 10px;
+  color: var(--accent);
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .6);
+}
+
+/* Two-column layout */
+.invite-content {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.left-col {
+  flex: 0 0 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.right-col {
+  flex: 1;
+  padding: 6px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* centramos todo dentro */
+  gap: 12px;
+}
+
+/* viewport que reserva espacio fijo evitando layout-shift */
+.img-viewport{
+  width: 260px;       /* fijar ancho deseado */
+  height: 260px;      /* fijar alto deseado => evita cambios de tamaño */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(20,30,40,0.08), rgba(8,12,18,0.02));
+} 
+
+/* Pokemon image */
+.pokemon-img__skeleton,
+.pokemon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* mantiene proporciones */
+  border-radius: 8px;
+  display: block;
+}
+
+/* skeleton visible solo mientras carga */
+.pokemon-img__skeleton{ 
+  display: none; 
+  filter: blur(6px);
+  opacity: .35;
+}
+.pokemon-img[aria-busy="true"]{
+  visibility: hidden;
+}
+
+/* Nombre y tipos (alineados a la izquierda dentro de la columna derecha) */
+.poke-name {
+  text-align: center;   /* antes estaba en left */
+  margin: 10px 0 12px 0; /* más aire debajo */
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 800;
+  color: var(--white);
+}
+
+.type-badges {
+  
+  justify-content: center; /* centrar los tipos debajo del nombre */
+  margin: 0 0 10px 0;
+}
+
+
+.type-badges .badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .9rem;
+  background: #ffffff12;
+  border: 1px solid #ffffff1a
+}
+
+/* Detalles */
+.invite-details {
+  width: 100%;
+}
+
+.detail-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px;
+  width: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.18));
+  border-radius: 10px;
+  border: 1px solid rgba(255, 40, 40, 0.08);
+  color: var(--muted);
+}
+
+.detail-list li {
+  padding: 8px 6px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 600
+}
+
+/* Acciones */
+.actions {
+  display: flex;
+  justify-content: center;  /* centrado horizontal */
+  margin-top: 16px;
+  width: 100%;
+}
+
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  min-width: 130px
+}
+
+.btn--blue {
+  background: linear-gradient(180deg, #3da0ff, #1677ff);
+  color: #fff
+}
+
+.btn--green {
+  background: linear-gradient(180deg, #2cd47a, #09a153);
+  color: #fff
+}
+
+.btn--ghost {
+  background: #ffffff12;
+  color: #fff
+}
+
+/* pie */
+.footline {
+  text-align: left;
+  font-size: .85rem;
+  color: var(--muted);
+  margin-top: 8px
+}
+
+/* Confetti canvas */
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  display: block
+}
+
+/* Tipo color examples (usadas en badges) */
+.badge--rock {
+  background: #d1b38a33;
+  border-color: #d1b38a77
+}
+
+.badge--flying {
+  background: #9ac2ff33;
+  border-color: #9ac2ff77
+}
+
+.badge--water {
+  background: #7ab6ff33;
+  border-color: #7ab6ff77
+}
+
+.badge--electric {
+  background: #ffe36a33;
+  border-color: #ffe36a77
+}
+
+.badge--normal {
+  background: #d8d8d833;
+  border-color: #d8d8d877
+}
+
+/* Responsive: en pantallas pequeñas, apilar */
+@media (max-width:720px) {
+  .invite-content {
+    flex-direction: column;
+    gap: 12px
+  }
+
+.left-col{
+  flex: 0 0 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6px;
+  gap: 8px;
+}
+
+  .pokemon-img {
+    max-width: 360px;
+  }
+
+  .invite-card {
+    padding: 14px
+  }
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  .pokeball,
+  .pokeball.shake,
+  .invite-modal.show .invite-card,
+  .pokemon-img {
+    animation: none !important;
+    transition: none !important
+  }
+}
+
+/* --------- Breakpoints --------- */
+
+/* Tablets y pantallas medianas (<= 768px) */
+@media (max-width: 768px) {
+  .invite-content {
+    flex-direction: column;     /* izquierda y derecha una debajo de la otra */
+    align-items: center;
+  }
+
+  .left-col, .right-col {
+    flex: unset;
+    width: 100%;                /* ocupar todo el ancho */
+    padding: 10px 0;
+  }
+
+  .img-viewport {
+    width: 220px;               /* imagen un poco más pequeña */
+    height: 220px;
+  }
+
+  .poke-name {
+    font-size: 1.2rem;
+  }
+
+  .type-badges {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .actions {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* Celulares pequeños (<= 480px) */
+@media (max-width: 480px) {
+  .invite-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .img-viewport {
+    width: 180px;
+    height: 180px;
+  }
+
+  .poke-name {
+    font-size: 1rem;
+  }
+
+  .invite-details {
+    font-size: 0.9rem;
+    text-align: center; /* centra el texto en pantallas pequeñas */
+  }
+
+  .actions button {
+    width: 100%;   /* botones a lo ancho en móviles */
+    max-width: 240px;
+  }
+}

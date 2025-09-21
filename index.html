@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Invitación Pokémon</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <main class="container">
+    <header class="hero" role="banner" aria-labelledby="title">
+      <h1 id="title" class="headline">¡Descubre el Pokémon!</h1>
+      <p class="subtitle">Toca la Pokébola para revelar la invitación 🎈</p>
+
+      <button id="pokeball" class="pokeball" aria-label="Abrir Pokébola" title="Abrir Pokébola">
+        <span class="pokeball__gloss" aria-hidden="true"></span>
+        <span class="pokeball__button" aria-hidden="true"></span>
+      </button>
+
+      <p class="hint">¡Haz clic en la Pokébola! ✨</p>
+    </header>
+  </main>
+
+  <!-- Invitación modal (oculta hasta revelar) -->
+  <div id="invite" class="invite-modal" role="dialog" aria-hidden="true" aria-modal="true"
+    aria-labelledby="inviteTitle">
+    <div class="invite-card" role="document">
+      <button id="closeBtn" class="close-btn" aria-label="Cerrar invitación">✕</button>
+
+      <h2 id="inviteTitle" class="invite-title">🎂 Cumpleaños de <span id="hostName">Juan</span> 🎂</h2>
+
+      <!-- Contenido en dos columnas: imagen | información -->
+      <div class="invite-content">
+        <div class="left-col">
+          <div class="img-viewport" aria-hidden="false">
+            <div id="imgSkeleton" class="pokemon-img__skeleton" aria-hidden="true"></div>
+            <img id="pokeImg" class="pokemon-img" alt="Pokémon sorpresa" aria-busy="false" />
+          </div>
+          <h3 id="pokeName" class="poke-name">Pokémon</h3>
+          <div id="typeBadges" class="type-badges" aria-hidden="true"></div>
+        </div>
+
+        <div class="right-col">
+
+          <div class="invite-details">
+            <ul class="detail-list" aria-live="polite">
+              <li><strong>📅 Fecha:</strong> <span id="partyDate">Domingo, 7 de septiembre</span></li>
+              <li><strong>⏰ Hora:</strong> <span id="partyTime">3:00 pm</span></li>
+              <li><strong>📍 Lugar:</strong> <span id="partyPlace">Salón de Fiestas Pokémon (Casa de Juan jeje)</span>
+              </li>
+
+            </ul>
+          </div>
+
+          <div class="actions">
+            <button id="anotherBtn" class="btn btn--blue">🔄 Otro Pokémon</button>
+            <!-- <button id="shareBtn" class="btn btn--green">📤 Compartir</button>
+            <button id="copyBtn" class="btn btn--ghost">📋 Copiar texto</button> -->
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Canvas para confetti (mucho más performante que crear nodos) -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <script src="script.js" defer></script>
+</body>
+
+</html>
